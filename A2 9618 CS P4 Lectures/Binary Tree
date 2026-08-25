@@ -1,0 +1,81 @@
+class Item:
+    def __init__(self,insertData,LeftPointer,Rightpointer):
+        self.item = insertData
+        self.Leftpointer = LeftPointer
+        self.Rightpointer = Rightpointer
+nextFreePointer = 0
+itemPointer = 0
+def FindItem(itemToSearch):
+    global itemPointer
+    itemPointer = rootPointer
+    while myTree[itemPointer].item != itemToSearch and itemPointer != -1:
+        if myTree[itemPointer].item > itemToSearch :
+            itemPointer = myTree[itemPointer].Leftpointer
+        else:
+            itemPointer = myTree[itemPointer].Rightpointer
+    print(f'the left pointer of the item is {myTree[itemPointer].Leftpointer}, the right pointer of item found is {myTree[itemPointer].Rightpointer} and the index at which data is located is {itemPointer}')
+myTree = [Item(27,1,2),Item(19,4,6),Item(36,-1,3),Item(42,-1,5),Item(16,-1,7),Item(89,8,-1),Item(21,-1,-1),Item(17,-1,-1),Item(55,-1,-1),Item(10,None,None),Item(11,None,None),Item(-1,None,None)]
+
+def addItem(itemToAdd):
+    global nextFreePointer,itemPointer
+    found = False
+    if rootPointer == -1:
+        rootPointer = 0
+    itemPointer = rootPointer
+    while myTree[nextFreePointer].Leftpointer != None and myTree[nextFreePointer].Rightpointer != None:
+        nextFreePointer += 1
+    while found == False:
+        if myTree[itemPointer].item > itemToAdd:
+            if myTree[itemPointer].Leftpointer == -1:
+                myTree[itemPointer].Leftpointer = nextFreePointer
+                itemPointer = myTree[itemPointer].Leftpointer
+                found = True
+            else:
+                itemPointer = myTree[itemPointer].Leftpointer
+
+        else:    # if myTree[itemPointer].item < itemToAdd:
+                if myTree[itemPointer].Rightpointer == -1:
+                    myTree[itemPointer].Rightpointer = nextFreePointer
+                    found = True
+                else:
+                    itemPointer = myTree[itemPointer].Rightpointer
+    myTree[nextFreePointer].item = itemToAdd
+    myTree[nextFreePointer].Leftpointer = -1
+    myTree[nextFreePointer].Rightpointer = -1
+    # print(myTree[nextFreePointer].item,"Pointer")
+    nextFreePointer += 1
+addItem(18)
+addItem(7)
+FindItem(17)
+FindItem(7)
+FindItem(16)
+
+
+BinaryTree = [[1,20,5],[2,15,-1],[-1,3,3],[-1,9,4],[-1,10,-1],[-1,58,-1],[-1,-1,-1]]
+# in InOrder Traversal we follow the sequence Left Root Right
+def InOrder(root):
+    global BinaryTree
+    if BinaryTree[root][0] != -1:
+        InOrder(BinaryTree[root][0])
+    print(BinaryTree[root][1])
+    if BinaryTree[root][2] != -1:
+        InOrder(BinaryTree[root][2])
+    
+# In Pre Order Traversal we use the sequence Root left Right
+def PreOrder(root):
+    global BinaryTree
+    print(BinaryTree[root][1])
+    if BinaryTree[root][0] != -1:
+        InOrder(BinaryTree[root][0])
+    if BinaryTree[root][2] != -1:
+        InOrder(BinaryTree[root][2])
+    
+# in Post Order Traversal we use the sequence Left Right Root 
+def PostOrder(root):
+    global BinaryTree
+    if BinaryTree[root][0] != -1:
+        InOrder(BinaryTree[root][0])
+    if BinaryTree[root][2] != -1:
+        InOrder(BinaryTree[root][2])
+    print(BinaryTree[root][1])
+    

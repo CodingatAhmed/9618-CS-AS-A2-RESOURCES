@@ -1,0 +1,7 @@
+def LinearSearch(value):
+    global stackData
+    found = False
+    for count in range(len(stackData)):
+        if value == stackData[count]:
+            found = True 
+    return found
